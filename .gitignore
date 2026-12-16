@@ -1,0 +1,10 @@
+# Raw pages may not be redistributable
+data/raw/*
+!data/raw/.gitkeep
+
+.env
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store

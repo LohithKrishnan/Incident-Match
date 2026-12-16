@@ -1,0 +1,12 @@
+source,URL,terms,can redistribute,notes
+AWS Post-Event Summaries,https://aws.amazon.com/premiumsupport/technology/pes/,not checked,unknown,Few but detailed
+Google Cloud status,https://status.cloud.google.com/,not checked,unknown,
+Google Workspace status,https://www.google.com/appsstatus/dashboard/,not checked,unknown,
+Azure status history,https://azure.status.microsoft/en-us/status/history/,not checked,unknown,
+GitHub status,https://www.githubstatus.com/history,not checked,unknown,
+Atlassian Bitbucket status,https://bitbucket.status.atlassian.com/history,not checked,unknown,Other Atlassian products have separate pages
+Cloudflare blog,https://blog.cloudflare.com/tag/post-mortem/,not checked,unknown,
+danluu/post-mortems,https://github.com/danluu/post-mortems,not checked,unknown,Discovery index
+Verica Open Incident Database,https://www.thevoid.community/,not checked,unknown,Check availability
+Chu et al. repository,https://github.com/atlarge-research/llm-cloud-incident-extraction,CC0 1.0 (repo LICENSE),check provider terms,Repo licence may not cover provider text
+CloudIR-Bench repository,https://github.com/hoangtnm/CloudIR-Bench,CC BY 4.0 (repo LICENSE),check provider terms,Attribution required; repo licence may not cover provider text

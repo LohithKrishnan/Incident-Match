@@ -8,8 +8,10 @@ Week 1 pilot includes 20 source-annotated incidents from four providers.
 - `docs/notes.md`: prior work and positioning
 - `docs/sources.csv`: data sources and their terms
 - `data/hand/records.jsonl`: pilot annotations and evidence offsets
-- `docs/annotation-guideline-v0.1.md`: annotation and evidence instructions
+- `docs/annotation-guideline-v0.2.md`: current screening, annotation and evidence instructions
 - `docs/guideline-notes.md`: decisions and friction from the pilot
+- `docs/related-work-draft.md`: draft comparison with prior work
+- `docs/week-1-closeout.md`: date coverage, gate results and budget log
 - `data/raw/`: local raw pages (ignored by Git)
 - `collectors/`, `eval/`: code
 

@@ -13,6 +13,8 @@ from .common import ROOT, StatusSite, save_raw
 SITES = {
     "github": ("GitHub", "https://www.githubstatus.com"),
     "bitbucket": ("Atlassian", "https://bitbucket.status.atlassian.com"),
+    "jira": ("Atlassian", "https://jira-software.status.atlassian.com"),
+    "jira-service-management": ("Atlassian", "https://jira-service-management.status.atlassian.com"),
 }
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 INCIDENT = re.compile(r"/incidents/([a-z0-9]+)")

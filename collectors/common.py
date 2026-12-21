@@ -44,12 +44,13 @@ class StatusSite:
     def request(self, path, content_type):
         time.sleep(max(0, self.next_request - time.monotonic()))
         request = Request(self.origin + path, headers={"User-Agent": USER_AGENT})
-        with self.opener.open(request, timeout=30) as response:
-            if response.headers.get_content_type() != content_type:
-                raise ValueError(f"Unexpected content type for {path}")
-            body = response.read()
-        self.next_request = time.monotonic() + self.delay
-        return body
+        try:
+            with self.opener.open(request, timeout=30) as response:
+                if response.headers.get_content_type() != content_type:
+                    raise ValueError(f"Unexpected content type for {path}")
+                return response.read()
+        finally:
+            self.next_request = time.monotonic() + self.delay
 
     def page(self, path, content_type="text/html"):
         if not self.rules.can_fetch(USER_AGENT, self.origin + path):

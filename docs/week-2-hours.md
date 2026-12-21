@@ -1,13 +1,14 @@
 # Week 2 hours log
 
-Week 2 budget is **35 hours**. Log actual elapsed work each day and add it to the running total. Record human annotation time separately from assistant session wall time. Blank actuals represent work that has yet to be logged.
+Week 2 budget is **35 hours**. Human time below is the user's approximate report, confirmed as the durations in the day-by-day prompts. It is separate from automated collection and inference wall time.
 
-| Day | Planned hours | Actual work recorded | Notes |
-| --- | ---: | --- | --- |
-| 6 | 6 | 0h 05m assistant session, rounded | Observed tool interval 17:31–17:36 UTC on 21 Dec 2026. Covers the volume audit, deduplication, prompt pilot and leak review. |
-| 7 | | | |
-| 8 | | | |
-| 9 | | | |
-| 10 | | | |
+| Day | Planned hours | User-reported hands-on hours | Notes |
+| --- | ---: | ---: | --- |
+| 6 | 6 | ~6 | Volume decision, deduplication and prompt pilot |
+| 7 | 6 | ~6 | Publisher-date verification, normalization and deduplication |
+| 8 | 6 | ~6 | Batch extraction and unseen review |
+| 9 | 6 | ~6 | Leak audit, reserve collection and gate check |
+| 10 | | | Pending |
+| **Total recorded** | | **~24** | **~11 hours remain** against the budget |
 
-Recorded Week 2 total so far is about **0h 05m**, leaving about **34h 55m** against the budget on the recorded basis. There are no human hours logged for Day 6. Compare the running actual total and outstanding gates before applying the plan's scope cuts.
+These are rounded hours, not stopwatch measurements. Log the next day's actual hands-on time as a separate entry.

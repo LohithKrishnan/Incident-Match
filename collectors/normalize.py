@@ -68,7 +68,6 @@ class ReportBlocks(HTMLParser):
 
 def normalize_page(path: Path, source: str):
     """Return the four collection-stage fields or reject an incomplete snapshot."""
-    provider, origin = SOURCES[source]
     if source == "google-cloud":
         selectors = {("th", "date"), ("td", "time"), ("td", "description")}
         body_classes = {"description"}
@@ -104,13 +103,22 @@ def normalize_page(path: Path, source: str):
                     dates.append(stamp)
         dates.extend(datetime.fromtimestamp(ms / 1000, timezone.utc) for ms in report.timestamps)
     text = "\n\n".join(body for name, body in report.blocks if name in body_classes and body)
-    if not dates or not text:
-        raise ValueError(f"Incident page has no dated report text: {path}")
+    try:
+        return normalize_report(source, path.stem, dates, text)
+    except ValueError as error:
+        raise ValueError(f"{error}: {path}") from error
+
+
+def normalize_report(source, incident_id, dates, text, source_dataset=None):
+    provider, origin = SOURCES[source]
+    if not dates or not text or any(date.tzinfo is None for date in dates):
+        raise ValueError("Incident has no dated report text")
     return {
         "provider": provider,
-        "source_url": f"{origin}/incidents/{path.stem}",
+        "source_url": f"{origin}/incidents/{incident_id}",
         "published_at": max(dates).astimezone(timezone.utc).isoformat(),
         "text": text,
+        "source_dataset": source_dataset,
     }
 
 

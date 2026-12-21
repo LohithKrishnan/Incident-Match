@@ -1,5 +1,6 @@
 """Merge incident revisions and flag near-duplicate pages before splitting."""
 
+import argparse
 from collections import defaultdict
 from datetime import datetime
 from itertools import combinations
@@ -32,12 +33,19 @@ def merge_revisions(rows):
             raise ValueError(f"Conflicting providers for {url}")
         blocks = dict.fromkeys(block.strip() for row in ordered
                                for block in row["text"].split("\n\n") if block.strip())
-        merged[url] = {**latest, "source_url": url, "text": "\n\n".join(blocks)}
+        attributions = list(dict.fromkeys(
+            (row["source_dataset"], row.get("source_dataset_id"))
+            for row in snapshots if row.get("source_dataset")
+        ))
+        merged[url] = {
+            **latest, "source_url": url, "text": "\n\n".join(blocks),
+            "source_attributions": attributions,
+        }
     return merged
 
 
 def merge_summary_links(records):
-    aliases = {}
+    aliases = mirror_links(records)
     for url, row in records.items():
         for match in SUMMARY_LINK.finditer(row["text"]):
             target = canonical_url(match[1].rstrip(".,)"))
@@ -58,11 +66,16 @@ def merge_summary_links(records):
     for target, group in sorted(groups.items()):
         group.sort(key=lambda row: row["source_url"] != target)
         blocks = dict.fromkeys(block for row in group for block in row["text"].split("\n\n"))
+        attributions = list(dict.fromkeys(pair for row in group for pair in row["source_attributions"]))
+        dataset, dataset_id = attributions[0] if attributions else (None, None)
         output.append({
             **records[target],
             "published_at": max((r["published_at"] for r in group), key=datetime.fromisoformat),
             "text": "\n\n".join(blocks),
             "source_urls": [row["source_url"] for row in group],
+            "source_dataset": dataset,
+            "source_dataset_id": dataset_id,
+            "source_attributions": attributions,
         })
     return output
 
@@ -70,6 +83,35 @@ def merge_summary_links(records):
 def shingles(text):
     words = re.findall(r"\w+", text.casefold())
     return set(zip(words, words[1:], words[2:], words[3:], words[4:]))
+
+
+def mirror_links(records):
+    """Group mirrored reports with substantial matching text and close publication."""
+    parents = {}
+
+    def root(url):
+        while url in parents:
+            url = parents[url]
+        return url
+
+    atlassian = [(url, row, shingles(row["text"])) for url, row in records.items()
+                 if row["provider"] == "Atlassian"]
+    for (left, a, a_words), (right, b, b_words) in combinations(atlassian, 2):
+        if urlsplit(left).hostname == urlsplit(right).hostname:
+            continue
+        if abs((datetime.fromisoformat(a["published_at"]) -
+                datetime.fromisoformat(b["published_at"])).total_seconds()) > 14 * 86400:
+            continue
+        shared = len(a_words & b_words)
+        a_blocks = set(a["text"].split("\n\n"))
+        b_blocks = set(b["text"].split("\n\n"))
+        same_postmortem = any(len(block.split()) >= 120 for block in a_blocks & b_blocks)
+        if same_postmortem or (shared >= 45 and
+                (shared / len(a_words | b_words) >= 0.85 or min(len(a_words), len(b_words)) == shared)):
+            x, y = sorted((root(left), root(right)))
+            if x != y:
+                parents[y] = x
+    return parents
 
 
 def near_duplicates(records, threshold=0.25):
@@ -90,7 +132,15 @@ def near_duplicates(records, threshold=0.25):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--include-reuse", action="store_true")
+    parser.add_argument("--include-chu", action="store_true")
+    args = parser.parse_args()
     rows = [json.loads(line) for line in (RAW / "normalized.jsonl").read_text(encoding="utf-8").splitlines()]
+    if args.include_reuse:
+        rows.extend(json.loads(line) for line in (RAW / "reused-normalized.jsonl").read_text(encoding="utf-8").splitlines())
+    if args.include_chu:
+        rows.extend(json.loads(line) for line in (RAW / "chu-normalized.jsonl").read_text(encoding="utf-8").splitlines())
     records = merge_summary_links(merge_revisions(rows))
     candidates = near_duplicates(records)
     for name, items in (("deduplicated", records), ("near-duplicates", candidates)):

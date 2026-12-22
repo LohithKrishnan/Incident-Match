@@ -12,3 +12,5 @@ Week 2 budget is **35 hours**. Human time below is the user's approximate report
 | **Total recorded** | | **~24** | **~11 hours remain** against the budget |
 
 These are rounded hours, not stopwatch measurements. Log the next day's actual hands-on time as a separate entry.
+
+The local batch and audit resumed on 22 December 2026. The observed assistant session for that continuation was about 11 minutes. It is tracked separately and is excluded from the user-reported 24 hands-on hours.

@@ -23,3 +23,11 @@ Keep the **350 verified usable reports** collection target. The previously proje
 Switch to **200 human-validated labels**. Aim for about 120 training, 33 validation and 47 test records after chronological splitting. Keep both upstream releases in the training and validation discovery pool. Freeze the test set to original-provider reports with incident onset after April 2025, with dated report evidence and no upstream or cross-provider duplicate. The prior count of 51 recent candidate URLs preceded eligibility screening and the Day 6 merge. Collect additional recent postmortems before freezing the target. A roughly 47-record test set gives wider confidence intervals and fewer observations per provider and class.
 
 CloudIR-Bench is by Hoang Tran, Huong Ha, Tri Dang, Jeffrey Chan and Hongyu Zhang. Its repository licence is CC BY 4.0. Chu's artifact is by Xiaoyu Chu, Shashikant Ilager, Yizhen Zang, Sacheendra Talluri and Alexandru Iosup and is CC0 1.0. Credit both in derived artifacts and record which version, fields and transformations were used. Publisher text rights remain governed by the provider terms. [CloudIR-Bench release](https://github.com/hoangtnm/CloudIR-Bench) · [Chu et al. artifact](https://github.com/atlarge-research/llm-cloud-incident-extraction)
+
+## Day 9 decision
+
+The collection gate missed 350. The final snapshot contains 250 incident groups and a verified lower bound of 178 usable reports. First-party review found 49 recent candidates, pending human labeling, overlap screening and the chronological freeze. The Chu reserve added five unique dated training-side reports. [Day 9 gate check](day-9-gate.md)
+
+Apply section 11 cuts in order. Drop the cross-provider experiment and the LLM-labeled training pairs. Keep RQ1–RQ3 and the 200-label cap. Spend the remaining budget on report review and temporal evaluation instead of extending Week 2. Retain the CLI or notebook demo as the fallback if Streamlit polish falls behind.
+
+The audit processed its 100 sampled responses but only one contained a scorable symptom. The leak requirement remains open. A fresh 100-record audit needs at least 14 more eligible unseen groups and a model that can produce evidence-backed fields.

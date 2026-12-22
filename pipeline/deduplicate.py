@@ -11,6 +11,16 @@ from urllib.parse import urlsplit, urlunsplit
 from collectors.common import ROOT, save_raw
 
 RAW = ROOT / "data" / "raw"
+REVIEWED_ALIASES = {
+    "https://status.cloud.google.com/incidents/PCibvK1LbstDfPKPGfRC":
+        "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+    "https://status.cloud.google.com/incidents/fMoBTKwAsJdvLrxXusAB":
+        "https://status.cloud.google.com/incidents/NXMPMbVyi51BMicBX3ga",
+    "https://jira-service-management.status.atlassian.com/incidents/3sfsd493j8fd":
+        "https://jira-software.status.atlassian.com/incidents/80myqd3ppj1k",
+    "https://confluence.status.atlassian.com/incidents/vcf8hmz1l4w2":
+        "https://confluence.status.atlassian.com/incidents/6v0066q7rdjx",
+}
 SUMMARY_LINK = re.compile(r"(?:combined incident summary|combined summary in this related incident)[^\n]{0,160}?(https://[^\s<>]+)", re.I)
 
 
@@ -46,6 +56,9 @@ def merge_revisions(rows):
 
 def merge_summary_links(records):
     aliases = mirror_links(records)
+    for source, target in REVIEWED_ALIASES.items():
+        if source in records and target in records:
+            aliases[source] = target
     for url, row in records.items():
         for match in SUMMARY_LINK.finditer(row["text"]):
             target = canonical_url(match[1].rstrip(".,)"))
